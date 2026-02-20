@@ -1,0 +1,765 @@
+.grievance-page {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 2.25rem 1rem 2rem;
+  box-sizing: border-box;
+  overflow: hidden;
+  isolation: isolate;
+  font-family: "Sora", "Trebuchet MS", "Segoe UI", sans-serif;
+  color: #eee9ff;
+}
+
+.animated-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.starfield {
+  position: absolute;
+  inset: 0;
+}
+
+.star {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #d9ecff;
+  box-shadow: 0 0 12px rgba(145, 196, 255, 0.8);
+  opacity: 0.42;
+  animation: twinkle 1.9s ease-in-out infinite;
+}
+
+.star-1 { top: 10%; left: 16%; animation-delay: 0.1s; }
+.star-2 { top: 18%; left: 36%; animation-delay: 0.7s; }
+.star-3 { top: 8%; left: 58%; animation-delay: 1.2s; }
+.star-4 { top: 21%; left: 77%; animation-delay: 1.8s; }
+.star-5 { top: 33%; left: 24%; animation-delay: 2.1s; }
+.star-6 { top: 28%; left: 49%; animation-delay: 1.5s; }
+.star-7 { top: 37%; left: 68%; animation-delay: 0.9s; }
+.star-8 { top: 14%; left: 88%; animation-delay: 2.4s; }
+.star-9 { top: 12%; left: 7%; animation-delay: 0.35s; }
+.star-10 { top: 25%; left: 14%; animation-delay: 1.05s; }
+.star-11 { top: 6%; left: 71%; animation-delay: 1.45s; }
+.star-12 { top: 20%; left: 92%; animation-delay: 0.55s; }
+.star-13 { top: 34%; left: 42%; animation-delay: 1.75s; }
+.star-14 { top: 30%; left: 83%; animation-delay: 0.85s; }
+
+.aurora {
+  position: absolute;
+  width: 130%;
+  height: 42%;
+  left: -15%;
+  border-radius: 50%;
+  filter: blur(22px);
+  opacity: 0.28;
+  mix-blend-mode: screen;
+}
+
+.aurora-1 {
+  top: -12%;
+  background: radial-gradient(circle at 30% 40%, rgba(50, 140, 255, 0.8), rgba(50, 140, 255, 0));
+  animation: auroraDrift 14s ease-in-out infinite;
+}
+
+.aurora-2 {
+  top: -6%;
+  background: radial-gradient(circle at 70% 40%, rgba(210, 46, 66, 0.7), rgba(210, 46, 66, 0));
+  animation: auroraDrift 17s ease-in-out infinite reverse;
+}
+
+.fog {
+  position: absolute;
+  width: 170%;
+  height: 230px;
+  left: -30%;
+  border-radius: 999px;
+  background: radial-gradient(ellipse at center, rgba(73, 95, 159, 0.2), rgba(73, 95, 159, 0));
+  filter: blur(24px);
+  opacity: 0.32;
+}
+
+.fog-1 {
+  bottom: -70px;
+  animation: fogSlide 18s linear infinite;
+}
+
+.fog-2 {
+  bottom: 12%;
+  animation: fogSlide 24s linear infinite reverse;
+}
+
+.asteroid {
+  position: absolute;
+  top: -80px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #fffaf5, #ff9a68 70%);
+  box-shadow: 0 0 24px rgba(255, 124, 84, 0.75);
+}
+
+.asteroid::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 90%;
+  width: 120px;
+  height: 2px;
+  transform: translateY(-50%);
+  background: linear-gradient(90deg, rgba(255, 194, 163, 0), rgba(255, 194, 163, 0.9));
+}
+
+.asteroid-1 {
+  left: 10%;
+  animation: asteroidFall 3.2s linear infinite;
+  animation-delay: 0s;
+}
+
+.asteroid-2 {
+  left: 32%;
+  animation: asteroidFall 2.9s linear infinite;
+  animation-delay: 0.8s;
+}
+
+.asteroid-3 {
+  left: 62%;
+  animation: asteroidFall 3.4s linear infinite;
+  animation-delay: 0.4s;
+}
+
+.asteroid-4 {
+  left: 84%;
+  animation: asteroidFall 3.1s linear infinite;
+  animation-delay: 1.1s;
+}
+
+.asteroid-5 {
+  left: 50%;
+  animation: asteroidFall 2.8s linear infinite;
+  animation-delay: 1.6s;
+}
+
+.asteroid-6 {
+  left: 22%;
+  animation: asteroidFall 3.6s linear infinite;
+  animation-delay: 2s;
+}
+
+.snowfall {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.snow {
+  position: absolute;
+  top: -10%;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(225, 241, 255, 0.88);
+  box-shadow: 0 0 7px rgba(200, 231, 255, 0.75);
+  opacity: 0.7;
+  animation: snowFall linear infinite;
+}
+
+.snow-1 { left: 6%; animation-duration: 9s; animation-delay: -1.2s; }
+.snow-2 { left: 14%; animation-duration: 8.5s; animation-delay: -3.8s; }
+.snow-3 { left: 22%; animation-duration: 10.1s; animation-delay: -2.4s; }
+.snow-4 { left: 31%; animation-duration: 8.9s; animation-delay: -5.2s; }
+.snow-5 { left: 39%; animation-duration: 9.6s; animation-delay: -1.7s; }
+.snow-6 { left: 47%; animation-duration: 10.4s; animation-delay: -4.5s; }
+.snow-7 { left: 55%; animation-duration: 9.1s; animation-delay: -6.8s; }
+.snow-8 { left: 63%; animation-duration: 10.8s; animation-delay: -2.9s; }
+.snow-9 { left: 72%; animation-duration: 8.7s; animation-delay: -0.9s; }
+.snow-10 { left: 80%; animation-duration: 9.4s; animation-delay: -3.3s; }
+.snow-11 { left: 88%; animation-duration: 10.2s; animation-delay: -5.9s; }
+.snow-12 { left: 95%; animation-duration: 8.3s; animation-delay: -2.1s; }
+
+.flower {
+  position: absolute;
+  left: 9%;
+  bottom: 2%;
+  width: 120px;
+  height: 180px;
+  transform-origin: bottom center;
+  animation: flowerSway 4s ease-in-out infinite;
+}
+
+.stem {
+  position: absolute;
+  left: 58px;
+  bottom: 0;
+  width: 8px;
+  height: 120px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #4fc75a, #1f8e35);
+  transform-origin: bottom;
+  animation: growStem 1.2s ease-out both;
+}
+
+.leaf {
+  position: absolute;
+  bottom: 42px;
+  width: 34px;
+  height: 18px;
+  background: linear-gradient(135deg, #73db6f, #299f43);
+  border-radius: 100% 0 100% 0;
+  transform-origin: left center;
+  animation: leafPop 0.7s ease-out both;
+}
+
+.leaf-left {
+  left: 30px;
+  transform: rotate(-26deg) scale(0);
+  animation-delay: 0.9s;
+}
+
+.leaf-right {
+  left: 63px;
+  transform: rotate(156deg) scale(0);
+  animation-delay: 1.1s;
+}
+
+.petal {
+  position: absolute;
+  left: 47px;
+  bottom: 103px;
+  width: 30px;
+  height: 44px;
+  border-radius: 60% 60% 55% 55%;
+  background: linear-gradient(180deg, #ffc1df, #ff5ca3);
+  transform-origin: 50% 95%;
+  opacity: 0;
+  animation: bloomPetal 0.7s ease-out both;
+}
+
+.petal-1 {
+  transform: rotate(0deg) scale(0);
+  animation-delay: 1.25s;
+}
+
+.petal-2 {
+  transform: rotate(52deg) scale(0);
+  animation-delay: 1.35s;
+}
+
+.petal-3 {
+  transform: rotate(104deg) scale(0);
+  animation-delay: 1.45s;
+}
+
+.petal-4 {
+  transform: rotate(156deg) scale(0);
+  animation-delay: 1.55s;
+}
+
+.flower-center {
+  position: absolute;
+  left: 52px;
+  bottom: 117px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff8ab, #ffce47 70%);
+  box-shadow: 0 0 18px rgba(255, 206, 71, 0.8);
+  opacity: 0;
+  transform: scale(0);
+  animation: centerPop 0.5s ease-out 1.8s both;
+}
+
+.grievance-page::before,
+.grievance-page::after {
+  content: "";
+  position: absolute;
+  inset: -25%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.grievance-page::before {
+  background:
+    radial-gradient(circle at 17% 18%, rgba(112, 26, 43, 0.34), transparent 44%),
+    radial-gradient(circle at 82% 24%, rgba(63, 16, 24, 0.4), transparent 42%),
+    radial-gradient(circle at 56% 84%, rgba(38, 10, 17, 0.36), transparent 46%),
+    linear-gradient(146deg, #010103 0%, #04050b 34%, #100309 70%, #020203 100%);
+  animation: drift 11s ease-in-out infinite alternate;
+}
+
+.grievance-page::after {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.2) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.2) 1px, transparent 1px);
+  background-size: 32px 32px;
+  opacity: 0.18;
+  animation: slideGrid 14s linear infinite;
+}
+
+.bg-orb {
+  position: absolute;
+  z-index: 0;
+  border-radius: 50%;
+  filter: blur(8px);
+  pointer-events: none;
+  opacity: 0.58;
+}
+
+.orb-a {
+  width: 180px;
+  height: 180px;
+  top: 8%;
+  right: 8%;
+  background: radial-gradient(circle at 30% 30%, #b36a7e, #491728 72%);
+  animation: floatOrb 8s ease-in-out infinite;
+}
+
+.orb-b {
+  width: 220px;
+  height: 220px;
+  left: -70px;
+  bottom: 12%;
+  background: radial-gradient(circle at 35% 30%, #e06f78, #4a0b14 74%);
+  animation: floatOrb 10s ease-in-out infinite reverse;
+}
+
+.orb-c {
+  width: 140px;
+  height: 140px;
+  top: 48%;
+  right: 20%;
+  background: radial-gradient(circle at 40% 35%, #8f3f59, #2a0a14 75%);
+  animation: floatOrb 7s ease-in-out infinite;
+}
+
+.content-stack {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 700px;
+}
+
+.page-header {
+  margin-bottom: 1rem;
+  text-align: center;
+  animation: revealTop 0.65s ease both;
+}
+
+.page-header h1 {
+  margin: 0.1rem 0 0.35rem;
+  font-size: clamp(1.9rem, 3vw, 2.7rem);
+  letter-spacing: 0.5px;
+  color: #f3ecff;
+}
+
+.eyebrow {
+  margin: 0;
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  font-size: 0.78rem;
+  color: #e26fc3;
+}
+
+.subtitle {
+  margin: 0;
+  color: #c8bce3;
+  font-weight: 500;
+}
+
+.mood-readout {
+  margin: 0.65rem auto 0;
+  width: fit-content;
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(20, 13, 36, 0.58);
+  border: 1px solid rgba(183, 146, 222, 0.2);
+  color: #e4d9ff;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.grievance-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.form-section {
+  animation: fadeUp 0.6s ease both;
+}
+
+.section-one {
+  animation-delay: 90ms;
+}
+
+.section-two {
+  animation-delay: 180ms;
+}
+
+.section-three {
+  animation-delay: 270ms;
+}
+
+.submit-btn {
+  border: 0;
+  border-radius: 16px;
+  padding: 0.95rem 1rem;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: #fff;
+  background: linear-gradient(135deg, #ff5f2e, #e42962 50%, #b6208e);
+  box-shadow: 0 16px 34px rgba(214, 44, 116, 0.33);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.25s ease;
+  animation: pulseGlow 2.6s ease-in-out infinite, fadeUp 0.65s ease both;
+  animation-delay: 0s, 340ms;
+}
+
+.submit-btn:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 36px rgba(214, 44, 116, 0.44);
+  filter: saturate(1.12);
+}
+
+.submit-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  animation: none;
+}
+
+.submit-message {
+  margin: 0.2rem 0 0;
+  text-align: center;
+  font-weight: 700;
+  color: #f0e6ff;
+  animation: popIn 0.4s ease, pulseText 1.8s ease-in-out infinite;
+}
+
+@media (max-width: 900px) {
+  .content-stack {
+    max-width: 640px;
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(-2%, -2%, 0) scale(1.02);
+  }
+  to {
+    transform: translate3d(2%, 1%, 0) scale(1.09);
+  }
+}
+
+@keyframes asteroidFall {
+  0% {
+    transform: translate3d(0, -80px, 0) scale(0.8);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-140px, 110vh, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.33);
+  }
+}
+
+@keyframes snowFall {
+  0% {
+    transform: translate3d(0, -5vh, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate3d(16px, 110vh, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes auroraDrift {
+  0%,
+  100% {
+    transform: translateX(0) translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateX(5%) translateY(6px) rotate(1.5deg);
+  }
+}
+
+@keyframes fogSlide {
+  0% {
+    transform: translateX(-8%);
+  }
+  50% {
+    transform: translateX(6%);
+  }
+  100% {
+    transform: translateX(-8%);
+  }
+}
+
+@keyframes slideGrid {
+  from {
+    transform: translateX(0) translateY(0);
+  }
+  to {
+    transform: translateX(32px) translateY(16px);
+  }
+}
+
+@keyframes growStem {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes leafPop {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes bloomPetal {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes centerPop {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes flowerSway {
+  0%,
+  100% {
+    transform: rotate(-2deg);
+  }
+  50% {
+    transform: rotate(2deg);
+  }
+}
+
+@keyframes pulseGlow {
+  0%,
+  100% {
+    box-shadow: 0 14px 30px rgba(221, 36, 118, 0.35);
+  }
+  50% {
+    box-shadow: 0 18px 38px rgba(221, 36, 118, 0.52);
+  }
+}
+
+@keyframes floatOrb {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-10px) scale(1.05);
+  }
+}
+
+@keyframes revealTop {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseText {
+  0%,
+  100% {
+    text-shadow: 0 0 0 rgba(255, 255, 255, 0);
+  }
+  50% {
+    text-shadow: 0 0 14px rgba(208, 177, 255, 0.9);
+  }
+}
+
+@media (max-width: 640px) {
+  .grievance-page {
+    padding: 0.95rem 0.68rem 1.1rem;
+  }
+
+  .content-stack {
+    max-width: 100%;
+  }
+
+  .page-header {
+    margin-bottom: 0.7rem;
+  }
+
+  .page-header h1 {
+    margin-top: 0.15rem;
+    font-size: 1.55rem;
+    line-height: 1.15;
+  }
+
+  .eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+  }
+
+  .subtitle {
+    margin-inline: auto;
+    max-width: 34ch;
+    font-size: 0.9rem;
+  }
+
+  .mood-readout {
+    margin-top: 0.5rem;
+    font-size: 0.82rem;
+  }
+
+  .orb-c {
+    display: none;
+  }
+
+  .star-7,
+  .star-8,
+  .star-13,
+  .star-14 {
+    display: none;
+  }
+
+  .flower {
+    left: 2%;
+    transform: scale(0.74);
+    transform-origin: bottom left;
+    opacity: 0.82;
+  }
+
+  .submit-btn {
+    width: 100%;
+    min-height: 48px;
+    font-size: 0.96rem;
+    border-radius: 14px;
+  }
+}
+
+@media (max-width: 420px) {
+  .grievance-page {
+    padding: 0.8rem 0.55rem 0.9rem;
+  }
+
+  .page-header h1 {
+    font-size: 1.38rem;
+  }
+
+  .subtitle {
+    font-size: 0.84rem;
+  }
+
+  .mood-readout {
+    padding: 0.3rem 0.55rem;
+  }
+
+  .star-5,
+  .star-6,
+  .star-7,
+  .star-8,
+  .star-11,
+  .star-12,
+  .star-13,
+  .star-14,
+  .orb-b,
+  .asteroid-4,
+  .asteroid-5,
+  .asteroid-6,
+  .fog-2 {
+    display: none;
+  }
+
+  .flower {
+    left: -2%;
+    bottom: 1%;
+    transform: scale(0.62);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .asteroid,
+  .flower,
+  .stem,
+  .leaf,
+  .petal,
+  .flower-center,
+  .star,
+  .aurora,
+  .fog,
+  .snow {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

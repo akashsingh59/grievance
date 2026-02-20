@@ -1,0 +1,35 @@
+.severity-container {
+  width: 100%;
+  max-width: 600px;
+  margin: 3rem auto;
+  padding: 1.5rem;
+}
+
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.radio-group label {
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.radio-group input {
+  margin-right: 0.75rem;
+}
+
+.radio-group .serious {
+  font-weight: 600;
+}
+
+.grievance-text {
+  margin-top: 1.5rem;
+  width: 100%;
+  padding: 1rem;
+  font-size: 1rem;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+  resize: none;
+}

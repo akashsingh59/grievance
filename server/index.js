@@ -1,7 +1,7 @@
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
-import nodemailer from "nodemailer";
+import sgMail from "@sendgrid/mail";
 
 dotenv.config();
 
@@ -11,40 +11,34 @@ const port = Number(process.env.PORT || 8787);
 app.use(cors());
 app.use(express.json());
 
-const gmailUser = process.env.GMAIL_USER;
-const gmailPassword = process.env.GMAIL_PASSWORD;
+const sendgridApiKey = process.env.SENDGRID_API_KEY;
+const senderEmail = process.env.SENDER_EMAIL;
 const recipientEmail = process.env.RECIPIENT_EMAIL;
 
 const missingConfig = [
-  !gmailUser ? "GMAIL_USER" : null,
-  !gmailPassword ? "GMAIL_PASSWORD" : null,
+  !sendgridApiKey ? "SENDGRID_API_KEY" : null,
+  !senderEmail ? "SENDER_EMAIL" : null,
   !recipientEmail ? "RECIPIENT_EMAIL" : null,
 ].filter(Boolean);
 
-const transporter = gmailUser && gmailPassword
-  ? nodemailer.createTransport({
-      service: "gmail",
-      auth: {
-        user: gmailUser,
-        pass: gmailPassword,
-      },
-    })
-  : null;
+if (sendgridApiKey) {
+  sgMail.setApiKey(sendgridApiKey);
+}
 
 app.get("/api/health", (_req, res) => {
   res.json({
     ok: true,
-    gmailConfigured: missingConfig.length === 0,
+    sendgridConfigured: missingConfig.length === 0,
     missingConfig,
   });
 });
 
 app.post("/api/send-email", async (req, res) => {
-  if (!transporter || missingConfig.length > 0) {
+  if (missingConfig.length > 0) {
     return res.status(500).json({
       error: "Server email provider is not configured.",
       missingConfig,
-      hint: "Set GMAIL_USER, GMAIL_PASSWORD, and RECIPIENT_EMAIL in .env and restart backend with `npm run server`.",
+      hint: "Set SENDGRID_API_KEY, SENDER_EMAIL, and RECIPIENT_EMAIL in .env and restart backend with `npm run server`.",
     });
   }
 
@@ -63,21 +57,21 @@ app.post("/api/send-email", async (req, res) => {
     `Submitted At: ${new Date().toLocaleString()}`,
   ].join("\n");
 
-  const mailOptions = {
-    from: gmailUser,
+  const msg = {
     to: recipientEmail,
+    from: senderEmail,
     subject: `🚨 Grievance Submitted - Severity: ${severity}`,
     text: emailBody,
   };
 
   try {
-    const info = await transporter.sendMail(mailOptions);
-    return res.json({ ok: true, messageId: info.messageId });
+    const info = await sgMail.send(msg);
+    return res.json({ ok: true, messageId: info[0].headers["x-message-id"] });
   } catch (error) {
     const errorMessage = error?.message || "Failed to send email.";
 
     // eslint-disable-next-line no-console
-    console.error("Email send error:", errorMessage);
+    console.error("SendGrid send error:", errorMessage);
 
     return res.status(500).json({
       error: errorMessage,

@@ -82,13 +82,12 @@ const GrievancePage = () => {
     setIsSending(true);
 
     try {
-      const response = await fetch("/api/send-whatsapp", {
+      const response = await fetch("/api/send-email", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          to: "9870576022",
           anger,
           severity,
           selectedOptions,
@@ -101,10 +100,10 @@ const GrievancePage = () => {
         const missing = Array.isArray(data?.missingConfig) && data.missingConfig.length > 0
           ? `Missing: ${data.missingConfig.join(", ")}`
           : "";
-        const details = [data?.error, missing, data?.hint, data?.code ? `Twilio code ${data.code}` : "", data?.moreInfo]
+        const details = [data?.error, missing, data?.hint]
           .filter(Boolean)
           .join(" | ");
-        const detail = details || rawText || `Failed to send WhatsApp message (HTTP ${response.status}).`;
+        const detail = details || rawText || `Failed to send email (HTTP ${response.status}).`;
         throw new Error(detail);
       }
 
@@ -114,7 +113,7 @@ const GrievancePage = () => {
       if (message.toLowerCase().includes("failed to fetch")) {
         setSubmitError("Backend not reachable. Start server with `npm run server`.");
       } else {
-        setSubmitError(message || "Failed to send WhatsApp message.");
+        setSubmitError(message || "Failed to send email.");
       }
     } finally {
       setIsSending(false);
@@ -156,7 +155,7 @@ const GrievancePage = () => {
             {isSending ? "Sending..." : "Submit Grievance"}
           </button>
           {isSubmitted && !submitError && (
-            <p className="submit-message">Submitted and sent on WhatsApp.</p>
+            <p className="submit-message">✅ Submitted and sent via email.</p>
           )}
           {submitError && <p className="submit-message">{submitError}</p>}
         </form>

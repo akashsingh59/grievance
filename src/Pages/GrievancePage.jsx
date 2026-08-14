@@ -82,7 +82,8 @@ const GrievancePage = () => {
     setIsSending(true);
 
     try {
-      const response = await fetch("/api/send-email", {
+      const apiUrl = import.meta.env.VITE_API_BASE_URL || "http://localhost:8787";
+      const response = await fetch(`${apiUrl}/api/send-email`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

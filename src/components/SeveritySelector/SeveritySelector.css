@@ -4,11 +4,11 @@
   max-width: 700px;
   padding: 1.2rem 1.1rem;
   border-radius: 20px;
-  border: 1px solid rgba(196, 203, 212, 0.08);
-  box-shadow: 0 8px 18px rgba(7, 9, 12, 0.08);
-  background: rgba(20, 24, 28, 0.12);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(196, 203, 212, 0.06);
+  box-shadow: 0 8px 18px rgba(7, 9, 12, 0.04);
+  background: rgba(20, 24, 28, 0.08);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
@@ -23,7 +23,7 @@
   font-size: 1.2rem;
   text-align: center;
   letter-spacing: 0.3px;
-  color: rgba(201, 210, 219, 0.8);
+  color: rgba(189, 198, 208, 0.72);
 }
 
 /* ===== Options Layout ===== */
@@ -41,9 +41,9 @@
   cursor: pointer;
   padding: 0.62rem 0.8rem;
   border-radius: 12px;
-  border: 1px solid rgba(200, 210, 220, 0.08);
-  color: rgba(190, 200, 212, 0.78);
-  background: rgba(255, 255, 255, 0.015);
+  border: 1px solid rgba(200, 210, 220, 0.06);
+  color: rgba(177, 186, 196, 0.7);
+  background: rgba(255, 255, 255, 0.01);
   transition:
     background 0.3s ease,
     transform 0.2s ease,

@@ -16,12 +16,15 @@ const LandingPage = ({ onSelect }) => {
       <div className="video-overlay" aria-hidden="true" />
 
       <div className="landing-content">
-        <div className="choice-row">
-          <button type="button" className="choice-btn" onClick={() => onSelect("Akash")}>
-            Akash
-          </button>
-          <button type="button" className="choice-btn" onClick={() => onSelect("Pragya")}>
+        <div className="choice-panel" aria-label="Choose a person">
+          <button type="button" className="choice-btn choice-btn-top" onClick={() => onSelect("Pragya")}>
             Pragya
+          </button>
+          <span className="choice-divider" aria-hidden="true">
+            &amp;
+          </span>
+          <button type="button" className="choice-btn choice-btn-bottom" onClick={() => onSelect("Akash")}>
+            Akash
           </button>
         </div>
       </div>

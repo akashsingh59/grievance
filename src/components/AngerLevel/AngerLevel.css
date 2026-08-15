@@ -3,11 +3,11 @@
   max-width: 700px;
   padding: 1.15rem 1.1rem 1.25rem;
   border-radius: 20px;
-  border: 1px solid rgba(196, 203, 212, 0.08);
-  box-shadow: 0 8px 18px rgba(7, 9, 12, 0.08);
-  background: rgba(20, 24, 28, 0.12);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(196, 203, 212, 0.06);
+  box-shadow: 0 8px 18px rgba(7, 9, 12, 0.04);
+  background: rgba(20, 24, 28, 0.08);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -20,13 +20,13 @@
   margin: 0;
   font-weight: 500;
   letter-spacing: 0.3px;
-  color: rgba(201, 210, 219, 0.8);
+  color: rgba(188, 197, 206, 0.72);
 }
 
 .anger-score {
   margin: 0.3rem 0 0.55rem;
   font-weight: 500;
-  color: rgba(188, 198, 210, 0.72);
+  color: rgba(177, 186, 196, 0.66);
 }
 
 .anger-emoji {

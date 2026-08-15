@@ -21,7 +21,7 @@ const LandingPage = ({ onSelect }) => {
             Pragya
           </button>
           <span className="choice-divider" aria-hidden="true">
-            &amp;
+            ❤
           </span>
           <button type="button" className="choice-btn choice-btn-bottom" onClick={() => onSelect("Akash")}>
             Akash

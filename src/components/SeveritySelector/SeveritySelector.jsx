@@ -18,6 +18,17 @@ const SeveritySelector = ({ anger, severity, setSeverity }) => {
           />
           Just annoyed
         </label>
+        
+        <label className="severity-option">
+        <input
+            type="radio"
+            name="severity"
+            value="annoyed"
+            checked={severity === "annoyed"}
+            onChange={(e) => setSeverity(e.target.value)}
+          />
+          a little sad because i miss you
+        </label>
 
         <label className="severity-option">
           <input

@@ -18,14 +18,6 @@ const AngerLevel = ({ anger, onCommit }) => {
     setDraftAnger(anger);
   }, [anger]);
 
-  const getBackgroundColor = () => {
-    const hue = Math.max(0, 232 - draftAnger * 1.55);
-    const saturation = Math.min(78, 50 + draftAnger * 0.22);
-    const lightness = Math.max(15, 26 - draftAnger * 0.09);
-
-    return `hsl(${hue} ${saturation}% ${lightness}%)`;
-  };
-
   const commitValue = (value) => {
     if (onCommit) {
       onCommit(Number(value));
@@ -33,7 +25,7 @@ const AngerLevel = ({ anger, onCommit }) => {
   };
 
   return (
-    <div className="anger-card" style={{ backgroundColor: getBackgroundColor() }}>
+    <div className="anger-card">
       <h3>Anger Level</h3>
       <p className="anger-score">{draftAnger}/100</p>
 

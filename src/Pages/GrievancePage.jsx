@@ -1,68 +1,8 @@
 import AngerLevel from "../components/AngerLevel/AngerLevel";
 import SeveritySelector from "../components/SeveritySelector/SeveritySelector";
 import MakeItUpMenu from "../components/MakeItUpMenu/MakeItUpMenu";
-import { memo, useState } from "react";
+import { useState } from "react";
 import "./GrievancePage.css";
-
-const AnimatedBackdrop = memo(() => (
-  <>
-    <div className="animated-scene" aria-hidden="true">
-      <div className="starfield">
-        <span className="star star-1" />
-        <span className="star star-2" />
-        <span className="star star-3" />
-        <span className="star star-4" />
-        <span className="star star-5" />
-        <span className="star star-6" />
-        <span className="star star-7" />
-        <span className="star star-8" />
-        <span className="star star-9" />
-        <span className="star star-10" />
-        <span className="star star-11" />
-        <span className="star star-12" />
-        <span className="star star-13" />
-        <span className="star star-14" />
-      </div>
-      <div className="aurora aurora-1" />
-      <div className="aurora aurora-2" />
-      <div className="fog fog-1" />
-      <div className="fog fog-2" />
-      <div className="asteroid asteroid-1" />
-      <div className="asteroid asteroid-2" />
-      <div className="asteroid asteroid-3" />
-      <div className="asteroid asteroid-4" />
-      <div className="asteroid asteroid-5" />
-      <div className="asteroid asteroid-6" />
-      <div className="snowfall" aria-hidden="true">
-        <span className="snow snow-1" />
-        <span className="snow snow-2" />
-        <span className="snow snow-3" />
-        <span className="snow snow-4" />
-        <span className="snow snow-5" />
-        <span className="snow snow-6" />
-        <span className="snow snow-7" />
-        <span className="snow snow-8" />
-        <span className="snow snow-9" />
-        <span className="snow snow-10" />
-        <span className="snow snow-11" />
-        <span className="snow snow-12" />
-      </div>
-      <div className="flower">
-        <span className="stem" />
-        <span className="leaf leaf-left" />
-        <span className="leaf leaf-right" />
-        <span className="petal petal-1" />
-        <span className="petal petal-2" />
-        <span className="petal petal-3" />
-        <span className="petal petal-4" />
-        <span className="flower-center" />
-      </div>
-    </div>
-    <div className="bg-orb orb-a" />
-    <div className="bg-orb orb-b" />
-    <div className="bg-orb orb-c" />
-  </>
-));
 
 const GrievancePage = () => {
   const [anger, setAnger] = useState(20);
@@ -124,14 +64,19 @@ const GrievancePage = () => {
 
   return (
     <div className="grievance-page">
-      <AnimatedBackdrop />
+      <video
+        className="main-background-video"
+        autoPlay
+        muted
+        loop
+        playsInline
+        aria-label="Background coastline"
+      >
+        <source src="/main_page_backgrounf/main%20page%20background.mp4" type="video/mp4" />
+      </video>
+      <div className="page-overlay" aria-hidden="true" />
       <div className="content-stack">
-        <header className="page-header">
-          
-          <h1>Grievance Form</h1>
-          
-          <p className="mood-readout">Current mood index: {anger}/100</p>
-        </header>
+        
         <form className="grievance-form" onSubmit={handleSubmit}>
           <div className="form-section section-one">
             <AngerLevel anger={anger} onCommit={setAnger} />
@@ -165,6 +110,5 @@ const GrievancePage = () => {
     </div>
   );
 };
-  
 
 export default GrievancePage;

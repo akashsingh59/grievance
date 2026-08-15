@@ -1,27 +1,29 @@
 /* ===== Card Base ===== */
 .severity-card {
-  width: 100%;
+  width: min(100%, 700px);
   max-width: 700px;
   padding: 1.2rem 1.1rem;
   border-radius: 20px;
-  border: 1px solid rgba(189, 153, 238, 0.34);
-  box-shadow: 0 18px 34px rgba(8, 8, 20, 0.5);
-  background: linear-gradient(135deg, rgba(38, 24, 68, 0.94), rgba(24, 36, 69, 0.9));
-  backdrop-filter: blur(8px);
+  border: 1px solid rgba(196, 203, 212, 0.08);
+  box-shadow: 0 8px 18px rgba(7, 9, 12, 0.08);
+  background: rgba(20, 24, 28, 0.12);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   display: flex;
   flex-direction: column;
-  transition: background 0.4s ease, box-shadow 0.3s ease, transform 0.25s ease, border-color 0.25s ease;
+  box-sizing: border-box;
+  transition: background 0.3s ease, box-shadow 0.25s ease, transform 0.2s ease, border-color 0.25s ease;
   animation: cardFloat 4s ease-in-out infinite;
 }
 
 /* ===== Heading ===== */
 .severity-card h3 {
   margin: 0 0 1rem;
-  font-weight: 700;
+  font-weight: 500;
   font-size: 1.2rem;
   text-align: center;
-  letter-spacing: 0.4px;
-  color: #f0e8ff;
+  letter-spacing: 0.3px;
+  color: rgba(201, 210, 219, 0.8);
 }
 
 /* ===== Options Layout ===== */
@@ -39,9 +41,9 @@
   cursor: pointer;
   padding: 0.62rem 0.8rem;
   border-radius: 12px;
-  border: 1px solid rgba(188, 152, 236, 0.24);
-  color: #e9dcff;
-  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(200, 210, 220, 0.08);
+  color: rgba(190, 200, 212, 0.78);
+  background: rgba(255, 255, 255, 0.015);
   transition:
     background 0.3s ease,
     transform 0.2s ease,
@@ -68,9 +70,9 @@
 }
 
 .severity-option:hover {
-  transform: translateY(-2px) scale(1.01);
-  box-shadow: 0 9px 16px rgba(5, 6, 15, 0.5);
-  filter: saturate(1.08);
+  transform: translateY(-1px) scale(1.005);
+  box-shadow: 0 6px 10px rgba(5, 6, 15, 0.16);
+  filter: saturate(0.9);
 }
 
 /* ===== Radio Styling ===== */
@@ -82,56 +84,56 @@
 
 /* ===== Severity Colors ===== */
 .severity-option:has(input[value="annoyed"]) {
-  background: linear-gradient(135deg, #473714, #6c531c);
-  color: #ffe9ae;
-  border-color: rgba(255, 219, 129, 0.26);
+  background: rgba(255, 255, 255, 0.025);
+  color: rgba(228, 234, 241, 0.76);
+  border-color: rgba(200, 210, 220, 0.12);
 }
 
 .severity-option:has(input[value="low-key"]) {
-  background: linear-gradient(135deg, #5d3218, #8b4d1d);
-  color: #ffd0a3;
-  border-color: rgba(255, 171, 108, 0.26);
+  background: rgba(255, 255, 255, 0.025);
+  color: rgba(228, 234, 241, 0.76);
+  border-color: rgba(200, 210, 220, 0.12);
 }
 
 .severity-option:has(input[value="hurt"]) {
-  background: linear-gradient(135deg, #5f202b, #8d2b3a);
-  color: #ffc0cb;
-  border-color: rgba(255, 148, 163, 0.24);
+  background: rgba(255, 255, 255, 0.025);
+  color: rgba(228, 234, 241, 0.76);
+  border-color: rgba(200, 210, 220, 0.12);
 }
 
 .severity-option.serious {
-  background: linear-gradient(135deg, #8f263d, #cc2d3a);
-  color: #fff;
-  font-weight: 700;
-  border-color: rgba(255, 117, 138, 0.45);
+  background: rgba(255, 255, 255, 0.025);
+  color: rgba(228, 234, 241, 0.78);
+  font-weight: 500;
+  border-color: rgba(200, 210, 220, 0.12);
 }
 
 /* ===== Selected State ===== */
 .severity-option:has(input:checked) {
-  outline: 2px solid rgba(239, 223, 255, 0.26);
-  transform: scale(1.02) translateY(-1px);
+  outline: 2px solid rgba(230, 234, 240, 0.12);
+  transform: scale(1.01) translateY(-1px);
 }
 
 .severity-option.serious:has(input:checked) {
-  box-shadow: 0 12px 30px rgba(255, 77, 77, var(--severity-glow, 0.55));
+  box-shadow: 0 10px 22px rgba(118, 76, 80, 0.24);
 }
 
 /* ===== Card Mood Shift ===== */
 .severity-card:has(input[value="annoyed"]:checked) {
-  background: linear-gradient(135deg, #35280f, #4b3915);
+  background: rgba(25, 29, 33, 0.56);
 }
 
 .severity-card:has(input[value="low-key"]:checked) {
-  background: linear-gradient(135deg, #42220f, #603113);
+  background: rgba(25, 29, 33, 0.56);
 }
 
 .severity-card:has(input[value="hurt"]:checked) {
-  background: linear-gradient(135deg, #411520, #601d2c);
+  background: rgba(25, 29, 33, 0.56);
 }
 
 .severity-card:has(input[value="talk"]:checked) {
-  background: linear-gradient(135deg, #551324, #7b1320);
-  color: #fff;
+  background: rgba(25, 29, 33, 0.56);
+  color: rgba(226, 232, 239, 0.8);
 }
 
 @keyframes cardFloat {

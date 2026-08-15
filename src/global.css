@@ -15,10 +15,16 @@ html,
 body,
 #root {
   min-height: 100%;
+  height: 100%;
 }
 
 body {
   margin: 0;
   color: #ebe5ff;
   background: #151127;
+}
+
+.app-shell {
+  min-height: 100vh;
+  width: 100%;
 }

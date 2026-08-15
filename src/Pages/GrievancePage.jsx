@@ -92,6 +92,7 @@ const GrievancePage = () => {
           anger,
           severity,
           selectedOptions,
+          submittedAt: new Date().toISOString(),
         }),
       });
 

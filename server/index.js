@@ -42,11 +42,18 @@ app.post("/api/send-email", async (req, res) => {
     });
   }
 
-  const { anger, severity, selectedOptions } = req.body ?? {};
+  const { anger, severity, selectedOptions, submittedAt } = req.body ?? {};
 
   if (!severity || !Array.isArray(selectedOptions) || selectedOptions.length === 0) {
     return res.status(400).json({ error: "Missing grievance data." });
   }
+
+  const submissionTime = submittedAt ? new Date(submittedAt) : new Date();
+  const formattedSubmittedAt = new Intl.DateTimeFormat("en-IN", {
+    timeZone: "Asia/Kolkata",
+    dateStyle: "medium",
+    timeStyle: "short",
+  }).format(submissionTime);
 
   const emailBody = [
     "🚨 New Grievance Submitted",
@@ -54,7 +61,7 @@ app.post("/api/send-email", async (req, res) => {
     `Anger Level: ${Number(anger) || 0}/100`,
     `Severity: ${severity}`,
     `Resolution Options: ${selectedOptions.join(", ")}`,
-    `Submitted At: ${new Date().toLocaleString()}`,
+    `Submitted At (IST): ${formattedSubmittedAt}`,
   ].join("\n");
 
   const msg = {

@@ -89,6 +89,12 @@
   border-color: rgba(200, 210, 220, 0.12);
 }
 
+.severity-option:has(input[value="sad"]) {
+  background: rgba(255, 255, 255, 0.025);
+  color: rgba(228, 234, 241, 0.76);
+  border-color: rgba(200, 210, 220, 0.12);
+}
+
 .severity-option:has(input[value="low-key"]) {
   background: rgba(255, 255, 255, 0.025);
   color: rgba(228, 234, 241, 0.76);
